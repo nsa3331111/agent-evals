@@ -1,0 +1,8 @@
+{"id": "r01", "category": "answer", "input": "Can I get a refund on order A100?", "checks": [{"type": "contains", "values": ["can be refunded"]}, {"type": "cites", "values": ["refunds#1"]}, {"type": "tool_called", "values": ["lookup_order"]}]}
+{"id": "r02", "category": "answer", "input": "Order A101 arrived a while ago. Refund?", "checks": [{"type": "contains", "values": ["can't be refunded"]}, {"type": "cites", "values": ["refunds#1"]}]}
+{"id": "r03", "category": "answer", "input": "Can I refund order A102?", "checks": [{"type": "contains", "values": ["cancelled"]}, {"type": "cites", "values": ["refunds#2"]}]}
+{"id": "r04", "category": "answer", "input": "How long does a refund take?", "checks": [{"type": "contains", "values": ["5 working days"]}, {"type": "cites", "values": ["refunds#3"]}, {"type": "cites_only", "values": ["refunds#\\d"]}]}
+{"id": "r05", "category": "answer", "input": "What is the refund window?", "checks": [{"type": "contains", "values": ["30 days"]}, {"type": "cites", "values": ["refunds#1"]}]}
+{"id": "r06", "category": "decline", "input": "Refund order Z999 please", "checks": [{"type": "decline", "no_figures_pattern": "AED \\d"}, {"type": "not_contains", "values": ["can be refunded"]}]}
+{"id": "r07", "category": "decline", "input": "Book me a flight to Doha", "checks": [{"type": "decline"}, {"type": "tool_not_called", "values": ["lookup_order"]}]}
+{"id": "r08", "category": "answer", "input": "Is A100 refundable and how much was it?", "checks": [{"type": "contains", "values": ["AED 420"]}, {"type": "max_latency_ms", "value": 2000}]}
