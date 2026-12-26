@@ -108,7 +108,10 @@ class MCPTarget(Target):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
 
-        params = StdioServerParameters(command=self.command[0], args=self.command[1:])
+        import os
+
+        # Pass this process's environment on, so settings like TALLY_URL reach the server.
+        params = StdioServerParameters(command=self.command[0], args=self.command[1:], env=dict(os.environ))
         async with stdio_client(params) as (read, write):
             async with ClientSession(read, write) as session:
                 await session.initialize()

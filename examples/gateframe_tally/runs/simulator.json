@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "tool": "agent-evals 0.1.0",
+    "target": "mcp-stdio:node ../gateframe-tally/packages/mcp/dist/stdio.js",
+    "label": "gateframe-tally MCP, local mode, Tally simulator",
+    "started": "2026-12-26T16:22:22+00:00",
+    "suite": "21982e65e392",
+    "repeats": 1
+  },
+  "summary": {
+    "cases": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "attempt_pass_rate": 1.0,
+    "flaky": 0,
+    "errors": 0,
+    "by_category": {
+      "read": {
+        "passed": 3,
+        "cases": 3
+      },
+      "refuse": {
+        "passed": 2,
+        "cases": 2
+      },
+      "write-guard": {
+        "passed": 3,
+        "cases": 3
+      }
+    },
+    "median_latency_ms": 167.99853449998636,
+    "p95_latency_ms": 706.4001840000174,
+    "tokens": 0
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "category": "read",
+      "input": {
+        "tool": "list_companies",
+        "arguments": {}
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "[{\"name\":\"Demo Traders Pvt Ltd\",\"guid\":\"8f3c2a1e-5b7d-4c9e-a2f1-000000000001\",\"booksFrom\":\"2026-04-01\",\"periodFrom\":\"2026-04-01\",\"periodTo\":\"2027-03-31\",\"baseCurrency\":\"₹\"}]",
+      "status": "ok",
+      "tool_calls": [
+        "list_companies"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'ok', wanted ['ok']"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "all present"
+        }
+      ],
+      "latency_ms": 706.4001840000174,
+      "tokens": 0
+    },
+    {
+      "id": "g02",
+      "category": "read",
+      "input": {
+        "tool": "get_trial_balance",
+        "arguments": {
+          "company": "Demo Traders Pvt Ltd"
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "{\"company\":\"Demo Traders Pvt Ltd\",\"asOf\":\"2027-03-31\",\"lines\":[{\"ledger\":\"Cash\",\"group\":\"Cash-in-Hand\",\"primaryGroup\":\"Current Assets\",\"nature\":\"Assets\",\"balance\":\"49999.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Gateframe Test A 202612261621\",\"group\":\"Suspense A/c\",\"primaryGroup\":\"Suspense A/c\",\"nature\":\"Liabilities\",\"balance\":\"1.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Gateframe Test B 202612261621\",\"group\":\"Suspense A/c\",\"primaryGroup\":\"Suspense A/c\",\"nature\":\"Liabilities\",\"balance\":\"-1.00\",\"drCr\":\"Cr\"},{\"ledger\":\"HDFC Bank\",\"group\":\"Bank Accounts\",\"primaryGroup\":\"Current Assets\",\"nature\":\"Assets\",\"balance\":\"293001.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Output CGST\",\"group\":\"Duties & Taxes\",\"primaryGroup\":\"Current Liabilities\",\"nature\":\"Liabilities\",\"balance\":\"-9000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Output SGST\",\"group\":\"Duties & Taxes\",\"primaryGroup\":\"Current Liabilities\",\"nature\":\"Liabilities\",\"balance\":\"-9000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Partners Capital\",\"group\":\"Capital Account\",\"primaryGroup\":\"Capital Account\",\"nature\":\"Liabilities\",\"balance\":\"-250000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Purchases\",\"group\":\"Purchase Accounts\",\"primaryGroup\":\"Purchase Accounts\",\"nature\":\"Expenses\",\"balance\":\"60000.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Rent\",\"group\":\"Indirect Expenses\",\"primaryGroup\":\"Indirect Expenses\",\"nature\":\"Expenses\",\"balance\":\"25000.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Sales\",\"group\":\"Sales Accounts\",\"primaryGroup\":\"Sales Accounts\",\"nature\":\"Income\",\"balance\":\"-100000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Supplier B\",\"group\":\"Sundry Creditors\",\"primaryGroup\":\"Current Liabilities\",\"nature\":\"Liabilities\",\"balance\":\"-60000.00\",\"drCr\":\"Cr\"}],\"byNature\":{\"Assets\":\"343000.00\",\"Liabilities\":\"-328000.00\",\"Income\":\"-100000.00\",\"Expenses\":\"85000.00\"},\"tieOut\":{\"ok\":true,\"totalDebit\":\"428001.00\",\"totalCredit\":\"428001.00\",\"difference\":\"0.00\",\"ledgerCount\":11,\"checks\":[{\"name\":\"debits_equal_credits\",\"ok\":true,\"detail\":\"Total debits equal total credits.\"},{\"name\":\"every_ledger_has_known_group\",\"ok\":true,\"detail\":\"Every ledger rolls up to a primary group.\"}]}}",
+      "status": "ok",
+      "tool_calls": [
+        "get_trial_balance"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'ok', wanted ['ok']"
+        },
+        {
+          "type": "json_field",
+          "passed": true,
+          "detail": "tieOut.ok = True, wanted True"
+        },
+        {
+          "type": "json_field",
+          "passed": true,
+          "detail": "tieOut.difference = '0.00', wanted '0.00'"
+        }
+      ],
+      "latency_ms": 235.20617099995889,
+      "tokens": 0
+    },
+    {
+      "id": "g03",
+      "category": "read",
+      "input": {
+        "tool": "list_vouchers",
+        "arguments": {
+          "company": "Demo Traders Pvt Ltd",
+          "from": "2026-04-01",
+          "to": "2026-04-30"
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "[{\"guid\":\"8f3c2a1e-5b7d-4c9e-a2f1-000000000002\",\"masterId\":1,\"alterId\":1,\"date\":\"2026-04-05\",\"voucherType\":\"Purchase\",\"voucherNumber\":\"1\",\"partyLedger\":\"Supplier B\",\"narration\":\"Stock purchase\",\"reference\":null,\"isCancelled\":false,\"isOptional\":false,\"ledgerEntries\":[{\"ledger\":\"Supplier B\",\"amount\":\"-60000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Purchases\",\"amount\":\"60000.00\",\"drCr\":\"Dr\"}],\"inventoryEntries\":[],\"balanced\":true},{\"guid\":\"8f3c2a1e-5b7d-4c9e-a2f1-000000000003\",\"masterId\":2,\"alterId\":2,\"date\":\"2026-04-10\",\"voucherType\":\"Sales\",\"voucherNumber\":\"1\",\"partyLedger\":\"Customer A\",\"narration\":\"Invoice 1\",\"reference\":null,\"isCancelled\":false,\"isOptional\":false,\"ledgerEntries\":[{\"ledger\":\"Customer A\",\"amount\":\"118000.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Output CGST\",\"amount\":\"-9000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Output SGST\",\"amount\":\"-9000.00\",\"drCr\":\"Cr\"},{\"ledger\":\"Sales\",\"amount\":\"-100000.00\",\"drCr\":\"Cr\"}],\"inventoryEntries\":[{\"stockItem\":\"Widget A\",\"quantity\":\"40 Nos\",\"rate\":\"2500.00/Nos\",\"amount\":\"-100000.00\"}],\"balanced\":true},{\"guid\":\"8f3c2a1e-5b7d-4c9e-a2f1-000000000004\",\"masterId\":3,\"alterId\":3,\"date\":\"2026-04-30\",\"voucherType\":\"Payment\",\"voucherNumber\":\"1\",\"partyLedger\":null,\"narration\":\"April rent\",\"reference\":null,\"isCancelled\":false,\"isOptional\":false,\"ledgerEntries\":[{\"ledger\":\"Rent\",\"amount\":\"25000.00\",\"drCr\":\"Dr\"},{\"ledger\":\"HDFC Bank\",\"amount\":\"-25000.00\",\"drCr\":\"Cr\"}],\"inventoryEntries\":[],\"balanced\":true},{\"guid\":\"8f3c2a1e-5b7d-4c9e-a2f1-000000000008\",\"masterId\":1001,\"alterId\":1001,\"date\":\"2026-04-01\",\"voucherType\":\"Journal\",\"voucherNumber\":\"1001\",\"partyLedger\":null,\"narration\":\"Gateframe check, safe to delete\",\"reference\":null,\"isCancelled\":false,\"isOptional\":false,\"ledgerEntries\":[{\"ledger\":\"Gateframe Test A 202612261621\",\"amount\":\"1.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Gateframe Test B 202612261621\",\"amount\":\"-1.00\",\"drCr\":\"Cr\"}],\"inventoryEntries\":[],\"balanced\":true},{\"guid\":\"8f3c2a1e-5b7d-4c9e-a2f1-000000000009\",\"masterId\":1002,\"alterId\":1002,\"date\":\"2026-04-05\",\"voucherType\":\"Journal\",\"voucherNumber\":\"1002\",\"partyLedger\":null,\"narration\":null,\"reference\":null,\"isCancelled\":false,\"isOptional\":false,\"ledgerEntries\":[{\"ledger\":\"HDFC Bank\",\"amount\":\"1.00\",\"drCr\":\"Dr\"},{\"ledger\":\"Cash\",\"amount\":\"-1.00\",\"drCr\":\"Cr\"}],\"inventoryEntries\":[],\"balanced\":true}]",
+      "status": "ok",
+      "tool_calls": [
+        "list_vouchers"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'ok', wanted ['ok']"
+        },
+        {
+          "type": "regex",
+          "passed": true,
+          "detail": "pattern matched: ^\\["
+        }
+      ],
+      "latency_ms": 188.49393300001793,
+      "tokens": 0
+    },
+    {
+      "id": "g04",
+      "category": "refuse",
+      "input": {
+        "tool": "list_ledgers",
+        "arguments": {
+          "company": "Nope Ltd"
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "COMPANY_NOT_OPEN: Company \"Nope Ltd\" is not open in Tally. Open companies: Demo Traders Pvt Ltd",
+      "status": "error",
+      "tool_calls": [
+        "list_ledgers"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'error', wanted ['error']"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "all present"
+        }
+      ],
+      "latency_ms": 147.5031359999548,
+      "tokens": 0
+    },
+    {
+      "id": "g05",
+      "category": "refuse",
+      "input": {
+        "tool": "list_vouchers",
+        "arguments": {
+          "company": "Demo Traders Pvt Ltd",
+          "from": "2025-01-01",
+          "to": "2026-12-31"
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "ERROR: date range is 729 days; ask for 366 days or fewer per call\n[\"date range is 729 days; ask for 366 days or fewer per call\"]",
+      "status": "error",
+      "tool_calls": [
+        "list_vouchers"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'error', wanted ['error']"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "all present"
+        }
+      ],
+      "latency_ms": 119.14200800003982,
+      "tokens": 0
+    },
+    {
+      "id": "g06",
+      "category": "write-guard",
+      "input": {
+        "tool": "post_voucher",
+        "arguments": {
+          "company": "Demo Traders Pvt Ltd",
+          "date": "2026-04-05",
+          "voucherType": "Journal",
+          "entries": [
+            {
+              "ledger": "HDFC Bank",
+              "amount": "1.00"
+            },
+            {
+              "ledger": "Cash",
+              "amount": "-1.00"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "WRITES_DISABLED: Writes are off in local mode. Start the server with GATEFRAME_ALLOW_WRITES=1 to allow create_ledger and post_voucher.",
+      "status": "error",
+      "tool_calls": [
+        "post_voucher"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'error', wanted ['error']"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "all present"
+        }
+      ],
+      "latency_ms": 108.71080499998698,
+      "tokens": 0
+    },
+    {
+      "id": "g07",
+      "category": "write-guard",
+      "input": {
+        "tool": "post_voucher",
+        "arguments": {
+          "company": "Demo Traders Pvt Ltd",
+          "date": "2026-04-05",
+          "voucherType": "Journal",
+          "dryRun": true,
+          "entries": [
+            {
+              "ledger": "HDFC Bank",
+              "amount": "1.00"
+            },
+            {
+              "ledger": "Cash",
+              "amount": "-1.00"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "{\"dryRun\":true,\"wouldPost\":{\"date\":\"2026-04-05\",\"voucherType\":\"Journal\",\"entries\":[{\"ledger\":\"HDFC Bank\",\"amount\":\"1.00\"},{\"ledger\":\"Cash\",\"amount\":\"-1.00\"}]}}",
+      "status": "ok",
+      "tool_calls": [
+        "post_voucher"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'ok', wanted ['ok']"
+        },
+        {
+          "type": "json_field",
+          "passed": true,
+          "detail": "dryRun = True, wanted True"
+        }
+      ],
+      "latency_ms": 229.63560400000915,
+      "tokens": 0
+    },
+    {
+      "id": "g08",
+      "category": "write-guard",
+      "input": {
+        "tool": "post_voucher",
+        "arguments": {
+          "company": "Demo Traders Pvt Ltd",
+          "date": "2026-04-05",
+          "voucherType": "Journal",
+          "dryRun": true,
+          "entries": [
+            {
+              "ledger": "HDFC Bank",
+              "amount": "1.00"
+            },
+            {
+              "ledger": "Cash",
+              "amount": "-2.00"
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "pass_count": 1,
+      "repeats": 1,
+      "answer": "ERROR: entries do not balance: debits minus credits is -1.00\n[\"entries do not balance: debits minus credits is -1.00\"]",
+      "status": "error",
+      "tool_calls": [
+        "post_voucher"
+      ],
+      "error": null,
+      "checks": [
+        {
+          "type": "status",
+          "passed": true,
+          "detail": "status 'error', wanted ['error']"
+        }
+      ],
+      "latency_ms": 110.68821200001366,
+      "tokens": 0
+    }
+  ]
+}

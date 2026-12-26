@@ -110,6 +110,23 @@ AGENT_MODE=local LOCAL_LLM_MODEL=qwen2.5:7b FAR_BACKEND=../finance-agent-rag/bac
 agent-evals compare examples/finance_agent_rag/runs/mock.json examples/finance_agent_rag/runs/qwen2.5-7b.json
 ```
 
+## Example 3: tool-level checks over MCP (Gateframe for TallyPrime)
+
+[`examples/gateframe_tally`](examples/gateframe_tally) calls the tools of the
+[gateframe-tally](https://github.com/nsa3331111/gateframe-tally) MCP server directly, one stdio server per
+case, against a TallyPrime simulator: the trial balance must tie out to 0.00, unknown companies and
+over-long date ranges must be refused, and a voucher post must be refused while writes are off.
+
+```bash
+npm run fake-tally            # in the gateframe-tally repo: simulator on :9000
+TALLY_URL=http://127.0.0.1:9000 agent-evals run --suite examples/gateframe_tally/suite.jsonl \
+  --target "mcp-stdio:node ../gateframe-tally/packages/mcp/dist/stdio.js"
+```
+
+Result on the simulator: 8/8 ([runs/simulator.md](examples/gateframe_tally/runs/simulator.md)). Run with
+`GATEFRAME_ALLOW_WRITES=1` and the write-guard case fails (7/8), as it should. Point `TALLY_URL` at a real
+TallyPrime to run the same checks against real books; no result from a real Tally is committed yet.
+
 ## Limits
 
 - Deterministic checks can't judge tone, reasoning quality or whether a paraphrase is right. That is
