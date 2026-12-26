@@ -113,7 +113,7 @@ agent-evals compare examples/finance_agent_rag/runs/mock.json examples/finance_a
 ## Example 3: tool-level checks over MCP (Gateframe for TallyPrime)
 
 [`examples/gateframe_tally`](examples/gateframe_tally) calls the tools of the
-[gateframe-tally](https://github.com/nsa3331111/gateframe-tally) MCP server directly, one stdio server per
+Gateframe for TallyPrime MCP server (its repo is private) directly, one stdio server per
 case, against a TallyPrime simulator: the trial balance must tie out to 0.00, unknown companies and
 over-long date ranges must be refused, and a voucher post must be refused while writes are off.
 
